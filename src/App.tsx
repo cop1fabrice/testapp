@@ -8,7 +8,9 @@ type StatusResponse = {
   uptime: number;
   timestamp: string;
   version: string;
+  backend?: string;
   nodeVersion?: string;
+  pythonVersion?: string;
 };
 
 const fallbackStatus: StatusResponse = {
@@ -102,7 +104,7 @@ export default function App() {
           <article className="metric">
             <Server size={22} />
             <span>Runtime</span>
-            <strong>{status.nodeVersion || 'browser'}</strong>
+            <strong>{status.nodeVersion || status.pythonVersion || 'browser'}</strong>
           </article>
         </section>
 
